@@ -7,7 +7,6 @@ struct Search {
     std::string phone;
 };
 
-// Порядок полей меню: ID, поля textFields, первый телефон.
 class PhoneBook {
 public:
     explicit PhoneBook(IContactStorage& storage) : storage(storage) {}

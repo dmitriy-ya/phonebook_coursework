@@ -7,3 +7,10 @@ add_library(phonebook_core
 )
 target_compile_features(phonebook_core PUBLIC cxx_std_17)
 target_include_directories(phonebook_core PUBLIC src)
+
+add_executable(phonebook
+    src/main.cpp
+    src/console/ConsoleUI.cpp
+    src/storage/FileContactStorage.cpp
+)
+target_link_libraries(phonebook PRIVATE phonebook_core)
