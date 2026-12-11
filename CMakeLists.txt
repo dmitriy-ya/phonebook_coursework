@@ -25,3 +25,14 @@ if(BUILD_TESTING)
     add_test(NAME console COMMAND ${CMAKE_COMMAND}
         -DPROGRAM=$<TARGET_FILE:phonebook> -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/console.cmake)
 endif()
+
+option(BUILD_PHONEBOOK_GUI "Build the Qt Widgets phone book" OFF)
+if(BUILD_PHONEBOOK_GUI)
+    find_package(Qt5 5.14.2 EXACT REQUIRED COMPONENTS Widgets)
+    add_executable(phonebook_gui
+        src/gui/main.cpp
+        src/gui/MainWindow.cpp
+        src/storage/FileContactStorage.cpp
+    )
+    target_link_libraries(phonebook_gui PRIVATE phonebook_core Qt5::Widgets)
+endif()
