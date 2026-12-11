@@ -1,8 +1,9 @@
 #pragma once
 
+#include "core/PhoneBook.h"
 #include <QMainWindow>
 
-class PhoneBook;
+class QAction;
 class QTableWidget;
 
 class MainWindow : public QMainWindow {
@@ -12,6 +13,13 @@ public:
 private:
     void reloadContacts();
 
+    void editContact(int id);
+    void removeContact();
+    void searchContacts();
+    int selectedId() const;
+
+    QAction* resetSearch;
+    Search filters;
     PhoneBook& book;
     QTableWidget* table;
 };

@@ -9,7 +9,7 @@
 int main(int argc, char* argv[]) {
     QApplication app(argc, argv);
     QCommandLineParser parser;
-    parser.setApplicationDescription(QObject::tr("Просмотр телефонного справочника"));
+    parser.setApplicationDescription(QObject::tr("Телефонный справочник"));
     parser.addHelpOption();
     parser.addPositionalArgument("file", QObject::tr("Путь к файлу контактов"), "[file]");
     parser.process(app);
