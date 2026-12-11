@@ -28,12 +28,13 @@ endif()
 
 option(BUILD_PHONEBOOK_GUI "Build the Qt Widgets phone book" OFF)
 if(BUILD_PHONEBOOK_GUI)
-    find_package(Qt5 5.14.2 EXACT REQUIRED COMPONENTS Widgets)
+    find_package(Qt5 5.14.2 EXACT REQUIRED COMPONENTS Widgets Sql)
     add_executable(phonebook_gui
         src/gui/main.cpp
         src/gui/MainWindow.cpp
         src/gui/ContactDialog.cpp
+        src/storage/PostgresContactStorage.cpp
         src/storage/FileContactStorage.cpp
     )
-    target_link_libraries(phonebook_gui PRIVATE phonebook_core Qt5::Widgets)
+    target_link_libraries(phonebook_gui PRIVATE phonebook_core Qt5::Widgets Qt5::Sql)
 endif()
