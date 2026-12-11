@@ -1,0 +1,27 @@
+string(RANDOM LENGTH 12 suffix)
+set(directory "${CMAKE_CURRENT_BINARY_DIR}/console-test-${suffix}")
+file(MAKE_DIRECTORY "${directory}")
+
+function(session input)
+    file(WRITE "${directory}/input" "${input}")
+    execute_process(COMMAND "${PROGRAM}" contacts.txt WORKING_DIRECTORY "${directory}"
+        INPUT_FILE "${directory}/input" OUTPUT_VARIABLE output RESULT_VARIABLE status TIMEOUT 10)
+    if(NOT status STREQUAL "0")
+        message(FATAL_ERROR "Console exited with ${status}")
+    endif()
+    foreach(expected IN LISTS ARGN)
+        string(FIND "${output}" "${expected}" position)
+        if(position EQUAL -1)
+            message(FATAL_ERROR "Missing '${expected}' in console output:\n${output}")
+        endif()
+    endforeach()
+endfunction()
+
+session("bad\n1\n0\n2\nАнна\nЁлкина\n\n\n\na @ mail.ru\n123\n2\n\n7\n88121234567\n2\n\n8\n0\n"
+    "Введите целое число" "Контактов нет." "Некорректный телефон" "Контакт сохранён. ID 1")
+session("3\n1\n4\nНовый адрес\n8\n0\n" "Контакт сохранён. ID 1")
+session("5\n\nЁлк\n\nадрес\n\n\n4567\n2\n0\n" "Адрес: Новый адрес" "Email: a@mail.ru" "домашний: 88121234567")
+session("3\n1\n4\nОтмена\n0\n4\n1\n0\n0\n" "Адрес: Новый адрес")
+session("3\n1\n4\nПрервано\n")
+session("1\n0\n4\n1\n1\n1\n0\n0\n" "Адрес: Новый адрес" "Контакт удалён." "Контактов нет.")
+file(REMOVE_RECURSE "${directory}")
